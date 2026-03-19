@@ -27,11 +27,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.myapplication.ui.main.UiState
 import com.example.myapplication.ui.theme.MyApplicationTheme
 import dagger.hilt.android.AndroidEntryPoint
-import java.net.URLEncoder
-import java.nio.charset.StandardCharsets
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -64,8 +61,8 @@ fun AppNavigation(viewModel: MainViewModel) {
             MainScreen(
                 viewModel = viewModel,
                 onPostClick = { id, title ->
-                    val encodedTitle = URLEncoder.encode(title, StandardCharsets.UTF_8.toString())
-                    navController.navigate("details/$id/$encodedTitle")
+                   // val encodedTitle = URLEncoder.encode(title, StandardCharsets.UTF_8.toString())
+                    navController.navigate("details/$id/$title")
                 }
             )
         }
